@@ -33,7 +33,9 @@ class AudioEngine {
 
     try {
       // Lazy init AudioContext (Autoplay compliance)
-      const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
+      const AudioContextClass =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       this.ctx = new AudioContextClass();
       
       // Master Gain
@@ -178,7 +180,7 @@ class AudioEngine {
       this.oscGains.forEach((gainNode, idx) => {
         // Sawtooths (index 1 & 3) should be quieter at galactic/universal to avoid harshness,
         // and louder at quantum to give a sizzling particle feel.
-        let targetOscGain = 0.08; 
+        let targetOscGain: number;
         if (idx % 2 === 1) { // Sawtooth
           targetOscGain = tierId <= 2 ? 0.05 : (tierId >= 6 ? 0.01 : 0.03);
         } else { // Triangle

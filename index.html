@@ -2,12 +2,66 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>antigravity</title>
+    <meta name="theme-color" content="#05050a" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="canonical" href="https://cosmic-zoom.pages.dev/" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <title>Cosmic Zoom — Interactive Powers of Ten Physics Sandbox</title>
+    <meta
+      name="description"
+      content="Cosmic Zoom is an interactive 'powers of ten' physics sandbox: zoom continuously from quarks and gluons up through atoms, molecules, cells, the human scale, planets and galaxies, with real Matter.js physics and reactive audio at every scale."
+    />
+    <meta
+      name="keywords"
+      content="powers of ten, cosmic zoom, scale of the universe, physics sandbox, Matter.js, interactive simulation, quantum to cosmic, particle physics, orders of magnitude"
+    />
+    <meta name="author" content="Cosmic Zoom" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Cosmic Zoom" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Cosmic Zoom — Interactive Powers of Ten Physics Sandbox" />
+    <meta
+      property="og:description"
+      content="Zoom continuously from quarks to galaxies through seven scale tiers with real physics and reactive audio."
+    />
+    <meta property="og:url" content="https://cosmic-zoom.pages.dev/" />
+    <meta property="og:image" content="https://cosmic-zoom.pages.dev/og-image.svg" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cosmic Zoom — Powers of Ten Physics Sandbox" />
+    <meta
+      name="twitter:description"
+      content="Zoom from quarks to galaxies through seven scale tiers with real physics and reactive audio."
+    />
+    <meta name="twitter:image" content="https://cosmic-zoom.pages.dev/og-image.svg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Cosmic Zoom",
+        "url": "https://cosmic-zoom.pages.dev/",
+        "applicationCategory": "EducationApplication",
+        "operatingSystem": "Any (web browser)",
+        "description": "An interactive powers-of-ten physics sandbox spanning seven scale tiers from the quantum subatomic to the galactic, powered by Matter.js.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      Cosmic Zoom is an interactive physics sandbox. Please enable JavaScript to explore the
+      universe across seven scales, from quarks and gluons to galaxies and the cosmic web.
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

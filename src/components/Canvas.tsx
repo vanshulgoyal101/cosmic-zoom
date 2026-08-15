@@ -236,6 +236,9 @@ export const Canvas: React.FC = () => {
       ctx.translate(-centerX, -centerY);
 
       // --- Custom Draw: Ambient Background Grid/Stars ---
+      // The draw helpers are hoisted function declarations grouped below this
+      // RAF loop; calling them ahead of their textual position is safe.
+      /* eslint-disable react-hooks/immutability */
       drawLocalAestheticExtras(ctx, activeTier.id, scaleFactor);
 
       // --- Custom Draw: Physics Bodies ---
@@ -263,6 +266,7 @@ export const Canvas: React.FC = () => {
 
       // --- Draw Ripples (Impact Effects - unscaled screen space for visual crispness) ---
       drawRipples(ctx);
+      /* eslint-enable react-hooks/immutability */
 
       // Loop audio telemetry update
       audioEngine.updateAmbient(zoom, activeTier.id);
@@ -280,7 +284,7 @@ export const Canvas: React.FC = () => {
   }, [zoom, activeTier, dimensions]);
 
   // Helper: Draw Ripples (Screen Space)
-  const drawRipples = (ctx: CanvasRenderingContext2D) => {
+  function drawRipples(ctx: CanvasRenderingContext2D) {
     const ripples = ripplesRef.current;
     for (let i = ripples.length - 1; i >= 0; i--) {
       const rip = ripples[i];
@@ -309,7 +313,7 @@ export const Canvas: React.FC = () => {
   };
 
   // Helper: Draw Extra Aesthetic elements per scale (e.g. Orbit Guides, galaxy spirals)
-  const drawLocalAestheticExtras = (ctx: CanvasRenderingContext2D, tierId: number, _scale: number) => {
+  function drawLocalAestheticExtras(ctx: CanvasRenderingContext2D, tierId: number, _scale: number) {
     const centerX = dimensions.width / 2;
     const centerY = dimensions.height / 2;
 
@@ -360,7 +364,7 @@ export const Canvas: React.FC = () => {
   };
 
   // Helper: Draw Custom body shapes
-  const drawCustomBody = (ctx: CanvasRenderingContext2D, body: Matter.Body, tierId: number) => {
+  function drawCustomBody(ctx: CanvasRenderingContext2D, body: Matter.Body, tierId: number) {
     const color = activeTier.color;
 
     // Retrieve circular bounds or use vertices
@@ -549,8 +553,9 @@ export const Canvas: React.FC = () => {
         ctx.stroke();
         
         // Draw wood panel cross (X) inside box
-        const w = (body as any).width || 35;
-        const h = (body as any).height || 35;
+        const sized = body as Matter.Body & { width?: number; height?: number };
+        const w = sized.width || 35;
+        const h = sized.height || 35;
         ctx.beginPath();
         ctx.moveTo(-w/2 + 2, -h/2 + 2);
         ctx.lineTo(w/2 - 2, h/2 - 2);
@@ -663,7 +668,7 @@ export const Canvas: React.FC = () => {
   };
 
   // Helper: Draw Fading Trails
-  const drawBodyTrail = (ctx: CanvasRenderingContext2D, body: Matter.Body, tierId: number) => {
+  function drawBodyTrail(ctx: CanvasRenderingContext2D, body: Matter.Body, tierId: number) {
     const trail = customRenderData.trails[body.id];
     if (!trail || trail.length < 2) return;
 
@@ -694,7 +699,7 @@ export const Canvas: React.FC = () => {
   };
 
   // Helper: Draw Custom Connection constraints
-  const drawConstraints = (ctx: CanvasRenderingContext2D, tierId: number) => {
+  function drawConstraints(ctx: CanvasRenderingContext2D, tierId: number) {
     let bonds: Matter.Constraint[] = [];
     let style = 'rgba(0, 240, 255, 0.3)';
     let width = 2.0;

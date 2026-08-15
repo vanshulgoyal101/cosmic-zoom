@@ -697,7 +697,7 @@ const MacroTier: PhysicsTierManager = {
     Composite.add(world, [arm1, arm2, cJoint1, cJoint2]);
   },
 
-  update: (_engine) => {
+  update: () => {
     // Standard Matter.js engine handles macro gravity automatically
   },
 
