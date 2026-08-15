@@ -1,0 +1,105 @@
+.app-container {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  background-color: var(--bg-deep);
+}
+
+/* Sliding Sidebar styling */
+.hud-sidebar {
+  width: 330px;
+  height: 100%;
+  flex-shrink: 0;
+  z-index: 20;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(0);
+}
+
+.hud-sidebar.collapsed {
+  transform: translateX(-100%);
+  width: 0;
+}
+
+.canvas-container {
+  flex-grow: 1;
+  height: 100%;
+  position: relative;
+}
+
+.bottom-controls-container {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 48px);
+  max-width: 800px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Make sure the slider inside works */
+.bottom-controls-container > * {
+  pointer-events: auto;
+}
+
+/* HUD toggle button */
+.hud-toggle-btn {
+  position: absolute;
+  left: 342px;
+  top: 18px;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 25;
+  transition: all 0.3s ease;
+}
+
+.hud-toggle-btn:hover {
+  background: rgba(0, 240, 255, 0.2);
+  box-shadow: 0 0 8px var(--primary);
+}
+
+.hud-toggle-btn.collapsed {
+  left: 18px;
+}
+
+/* Responsive adjustment */
+@media (max-width: 900px) {
+  .app-container {
+    flex-direction: column-reverse;
+  }
+  
+  .hud-sidebar {
+    width: 100% !important;
+    height: 220px;
+    transform: translateY(0);
+  }
+  
+  .hud-sidebar.collapsed {
+    transform: translateY(100%);
+    height: 0;
+  }
+  
+  .hud-toggle-btn {
+    display: none; /* Hide toggle on mobile, show full canvas and small HUD */
+  }
+  
+  .bottom-controls-container {
+    bottom: 236px;
+    width: calc(100% - 32px);
+    max-width: none;
+  }
+  
+  .bottom-controls-container.hud-collapsed {
+    bottom: 16px;
+  }
+}
